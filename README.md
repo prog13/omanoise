@@ -96,7 +96,7 @@ per-app volume works too. Settings persist in `~/.local/state/omanoise.json`.
 ## Using it
 
 - **Bar icon** 󰋋 — left: panel · right: play/pause · middle: next mode · scroll: volume.
-  The icon is accent-coloured while playing and glows with the output level.
+  The icon is dimmed while paused and shows in the bar's foreground colour while playing.
 - **Panel** — play/pause, three modes, an **Environment** section with one
   slider per environmental sound (shown in Environment mode), Volume /
   Intensity / Brightness / Tonal sliders, neural modulation, binaural beats,

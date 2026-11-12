@@ -5,7 +5,7 @@ import qs.Commons
 import qs.Ui
 import QtQuick.Effects
 
-// Omanoise bar widget: a headphones icon (accent-lit while playing) plus a
+// Omanoise bar widget: the Omanoise mark (dimmed while paused) plus a
 // popup panel. All state lives in Service.qml — the bar exists once per
 // monitor, so this file only mirrors and drives the shared service.
 Panel {
@@ -81,10 +81,9 @@ Panel {
     id: button
     anchors.fill: parent
     bar: root.bar
-    active: root.playing
-    activeColor: Color.accent
+    dimmed: !root.playing
     // Custom mark (omanoise.svg): an "O" with a noise wave through it,
-    // recoloured to the bar foreground, accent while playing.
+    // recoloured to the bar foreground and dimmed while paused.
     iconComponent: Component {
       Item {
         Image {
@@ -97,7 +96,7 @@ Panel {
           layer.enabled: true
           layer.effect: MultiEffect {
             colorization: 1
-            colorizationColor: root.playing ? Color.accent : button.foreground
+            colorizationColor: button.foreground
           }
         }
       }
@@ -114,18 +113,6 @@ Panel {
     onWheelMoved: function(delta) {
       if (delta > 0) root.nudgeVolume(0.05)
       else if (delta < 0) root.nudgeVolume(-0.05)
-    }
-
-    // Soft level glow behind the icon while playing
-    Rectangle {
-      anchors.centerIn: parent
-      width: parent.width * 0.9
-      height: parent.height * 0.7
-      radius: Style.cornerRadius
-      z: -1
-      color: Color.accent
-      opacity: root.playing ? 0.08 + Math.min(0.22, root.meter * 1.6) : 0
-      Behavior on opacity { NumberAnimation { duration: 120 } }
     }
   }
 
